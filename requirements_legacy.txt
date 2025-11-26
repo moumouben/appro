@@ -1,0 +1,8 @@
+PyQt5==5.15.9
+PyQt5-sip==12.11.0
+openpyxl>=3.0.0
+reportlab>=3.6.0
+matplotlib>=3.3.0
+numpy>=1.19.0
+pandas>=1.1.0
+PyPDF2==3.0.1

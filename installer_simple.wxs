@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  
+  <!-- Product Definition -->
+  <Product Id="*" 
+           Name="ETUSAT APPROVISIONNEMENT" 
+           Language="1033" 
+           Version="1.0.0.0" 
+           Manufacturer="ETUSAT" 
+           UpgradeCode="A7E8F3D2-5B4C-4F1E-9A8D-2C6E4B7F9A1C">
+    
+    <Package InstallerVersion="200" 
+             Compressed="yes" 
+             InstallScope="perMachine" 
+             Description="ETUSAT Approvisionnement Management System"
+             Comments="Application de gestion d'approvisionnement pour ETUSAT" />
+
+    <!-- Ensure previous versions are removed -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    
+    <!-- Embedded CAB file -->
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Feature: Main Application -->
+    <Feature Id="ProductFeature" Title="ETUSAT APPROVISIONNEMENT" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="ApplicationShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <!-- UI Sequence -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    
+    <!-- License Agreement -->
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    
+  </Product>
+
+  <!-- Directory Structure -->
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="ETUSAT APPROVISIONNEMENT" />
+      </Directory>
+      
+      <!-- Start Menu -->
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="ETUSAT APPROVISIONNEMENT"/>
+      </Directory>
+      
+      <!-- Desktop -->
+      <Directory Id="DesktopFolder" Name="Desktop"/>
+    </Directory>
+  </Fragment>
+
+  <!-- Components -->
+  <Fragment>
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      
+      <!-- Main Executable -->
+      <Component Id="MainExecutable" Guid="B8F9E4D3-6C5D-4E2F-8B9E-3D7F5A8C1B2D">
+        <File Id="AppExe" 
+              Source="dist\main\main.exe" 
+              KeyPath="yes" 
+              Checksum="yes" />
+      </Component>
+
+      <!-- All other files from dist\main using wildcards -->
+      <Component Id="AllDistFiles" Guid="C9FAE5D4-7D6E-5F3E-9C8F-4E8G6B9D2C3E">
+        <File Id="base_library.zip" Source="dist\main\base_library.zip" KeyPath="yes" />
+      </Component>
+
+    </ComponentGroup>
+
+    <!-- Start Menu Shortcut Component -->
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="D1FBE6D5-8E7F-6F4F-AD9G-5F9H7C1E3D4F">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="ETUSAT APPROVISIONNEMENT"
+                  Description="Application de gestion d'approvisionnement"
+                  Target="[INSTALLFOLDER]main.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RemoveFolder Id="CleanUpShortCut" Directory="ApplicationProgramsFolder" On="uninstall"/>
+        <RegistryValue Root="HKCU" Key="Software\ETUSAT\APPROVISIONNEMENT" Name="installed" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <!-- Desktop Shortcut Component -->
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="E2FCE7D6-9F8G-7G5G-BE1H-6G1I8D2F4E5G">
+        <Shortcut Id="ApplicationDesktopShortcut"
+                  Name="ETUSAT APPROVISIONNEMENT"
+                  Description="Application de gestion d'approvisionnement"
+                  Target="[INSTALLFOLDER]main.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RegistryValue Root="HKCU" Key="Software\ETUSAT\APPROVISIONNEMENT" Name="desktop_shortcut" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <!-- Icon -->
+  <Fragment>
+    <Icon Id="AppIcon.ico" SourceFile="icon.ico"/>
+  </Fragment>
+
+</Wix>

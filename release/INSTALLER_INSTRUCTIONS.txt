@@ -1,0 +1,35 @@
+Installation instructions for etusat_appro_legacy.exe
+
+Files included:
+- etusat_appro_legacy.exe (one-file EXE) — located in this folder
+- etusat_appro_legacy.zip — ZIP archive containing the EXE
+- etusat_appro_legacy.exe.sha256.txt — SHA256 checksum for the EXE
+
+Prerequisites:
+- Windows 8+ (Windows 7 may work but requires proper VC++ redistributables)
+- Microsoft Visual C++ Redistributable for Visual Studio 2015-2022 (x86/x64) installed
+
+Recommended pre-install checks:
+1. Verify the SHA256 checksum:
+   - Open PowerShell and run:
+     Get-FileHash .\etusat_appro_legacy.exe -Algorithm SHA256
+   - Compare the output with the contents of `etusat_appro_legacy.exe.sha256.txt`.
+
+Install (per-machine / single user):
+- Double-click `etusat_appro_legacy.exe` and follow the on-screen installer (it is a self-contained installer). If the file is a portable single-file app, simply copy it to the target machine and run.
+
+Silent install (if supported by the EXE):
+- Try:
+  `Start-Process -FilePath .\etusat_appro_legacy.exe -ArgumentList '/S' -Wait` 
+  (Note: Silent flags depend on how the installer was created; test first on a machine)
+
+Uninstall:
+- If installer created Start Menu/Program Files entries, remove using "Add or Remove Programs".
+- If portable, delete the executable and any created user data (typically in `%LOCALAPPDATA%` or `%APPDATA%`).
+
+Notes and next steps:
+- If you want a Windows Installer (MSI) for centralized deployment (GPO/SCCM), I can build an MSI but the system needs WiX Toolset installed on this machine.
+- For SmartScreen/trust: sign the EXE with a code-signing certificate (PFX). Provide certificate and password if you want me to sign it here.
+- If you want me to upload the ZIP or create a GitHub Release and attach artifacts, confirm and I'll push the branch and open a PR.
+
+Contact me which option you want next: ZIP only (already created), sign EXE, build MSI, or create PR with artifacts.

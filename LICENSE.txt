@@ -1,0 +1,107 @@
+================================================================================
+                    ETUSAT APPROVISIONNEMENT v2.1
+           Système de Gestion des Approvisionnements et Flotte
+================================================================================
+
+© 2025 ETUSAT - Tous droits réservés
+
+--------------------------------------------------------------------------------
+INFORMATIONS DE CONTACT
+--------------------------------------------------------------------------------
+
+Entreprise:     ETUSAT
+Téléphone:      043-61-05-58
+Email:          etusatcontact@gmail.com
+Site Web:       -
+
+--------------------------------------------------------------------------------
+DÉVELOPPEUR
+--------------------------------------------------------------------------------
+
+Développé par:  M. Benabderrahmane Mouateze
+Année:          2025
+Version:        2.1.0
+
+--------------------------------------------------------------------------------
+DESCRIPTION DU LOGICIEL
+--------------------------------------------------------------------------------
+
+Ce logiciel est conçu pour la gestion complète de:
+- Approvisionnements et achats
+- Parc de véhicules
+- Gestion du carburant
+- Maintenance et réparations
+- Gestion des pneumatiques
+- Stocks et inventaire
+- Fournisseurs
+- Rapports et statistiques
+
+--------------------------------------------------------------------------------
+DROITS D'AUTEUR
+--------------------------------------------------------------------------------
+
+Ce logiciel et tous les documents associés sont la propriété exclusive de
+ETUSAT. Toute reproduction, distribution, modification ou utilisation non
+autorisée est strictement interdite.
+
+TOUS LES DROITS SONT RÉSERVÉS.
+
+Aucune partie de ce logiciel ne peut être reproduite, stockée dans un système
+de récupération ou transmise sous quelque forme ou par quelque moyen que ce
+soit (électronique, mécanique, photocopie, enregistrement ou autre) sans
+l'autorisation écrite préalable de ETUSAT.
+
+--------------------------------------------------------------------------------
+GARANTIE
+--------------------------------------------------------------------------------
+
+CE LOGICIEL EST FOURNI "TEL QUEL", SANS GARANTIE D'AUCUNE SORTE, EXPLICITE
+OU IMPLICITE, Y COMPRIS, MAIS SANS S'Y LIMITER, LES GARANTIES DE
+COMMERCIALISATION, D'ADAPTATION À UN USAGE PARTICULIER ET D'ABSENCE DE
+CONTREFAÇON.
+
+EN AUCUN CAS, LES AUTEURS OU LES DÉTENTEURS DES DROITS D'AUTEUR NE SERONT
+TENUS RESPONSABLES DE TOUTE RÉCLAMATION, DOMMAGE OU AUTRE RESPONSABILITÉ,
+QUE CE SOIT DANS UNE ACTION CONTRACTUELLE, DÉLICTUELLE OU AUTRE, DÉCOULANT DE,
+HORS DE OU EN RELATION AVEC LE LOGICIEL OU L'UTILISATION OU D'AUTRES
+TRANSACTIONS DANS LE LOGICIEL.
+
+--------------------------------------------------------------------------------
+SUPPORT TECHNIQUE
+--------------------------------------------------------------------------------
+
+Pour toute assistance technique ou question concernant ce logiciel, veuillez
+contacter:
+
+📞 Téléphone:   043-61-05-58
+📧 Email:       etusatcontact@gmail.com
+
+Heures de support: Dimanche - Jeudi, 8h00 - 17h00 (heure locale)
+
+--------------------------------------------------------------------------------
+HISTORIQUE DES VERSIONS
+--------------------------------------------------------------------------------
+
+Version 2.1.0 (Novembre 2025)
+- Ajout de la gestion complète du parc de véhicules
+- Système de suivi du carburant avec calcul automatique de consommation
+- Module de gestion de maintenance
+- Gestion des pneumatiques
+- Interface utilisateur modernisée
+- Amélioration des rapports et statistiques
+
+Version 2.0 (2024)
+- Système de gestion des approvisionnements
+- Gestion des fournisseurs et articles
+- Gestion des achats et réceptions
+- Rapports et statistiques
+
+--------------------------------------------------------------------------------
+FIN DU DOCUMENT
+--------------------------------------------------------------------------------
+
+Date d'édition: 3 Novembre 2025
+
+Pour plus d'informations, visitez notre site web ou contactez-nous directement.
+
+© 2025 ETUSAT - Tous droits réservés

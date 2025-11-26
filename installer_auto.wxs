@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+  
+  <!-- Product Definition -->
+  <Product Id="*" 
+           Name="ETUSAT APPROVISIONNEMENT" 
+           Language="1033" 
+           Version="1.0.0.0" 
+           Manufacturer="ETUSAT" 
+           UpgradeCode="A7E8F3D2-5B4C-4F1E-9A8D-2C6E4B7F9A1C">
+    
+    <Package InstallerVersion="200" 
+             Compressed="yes" 
+             InstallScope="perMachine" 
+             Platform="x64"
+             Description="ETUSAT Approvisionnement Management System"
+             Comments="Application de gestion d'approvisionnement pour ETUSAT" />
+
+    <!-- Ensure previous versions are removed -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    
+    <!-- Embedded CAB file -->
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Feature: Main Application -->
+    <Feature Id="ProductFeature" 
+             Title="ETUSAT APPROVISIONNEMENT" 
+             Level="1"
+             Description="Core application files">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="AppShortcuts" />
+      <ComponentRef Id="DesktopShortcutComp" />
+    </Feature>
+
+    <!-- UI -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    
+    <!-- License -->
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    
+    <!-- Custom properties -->
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPHELPLINK" Value="http://etusat.com" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    
+  </Product>
+
+  <!-- Directory Structure -->
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="ETUSAT APPROVISIONNEMENT" />
+      </Directory>
+      
+      <!-- Start Menu -->
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="AppProgramsFolder" Name="ETUSAT APPROVISIONNEMENT"/>
+      </Directory>
+      
+      <!-- Desktop -->
+      <Directory Id="DesktopFolder" Name="Desktop"/>
+    </Directory>
+  </Fragment>
+
+  <!-- Shortcuts -->
+  <Fragment>
+    <DirectoryRef Id="AppProgramsFolder">
+      <Component Id="AppShortcuts" Guid="F3E9D5C6-8B7A-4E3F-9C1D-6A8E5B9F2C4D">
+        <Shortcut Id="AppStartMenuShortcut"
+                  Name="ETUSAT APPROVISIONNEMENT"
+                  Description="Application de gestion d'approvisionnement"
+                  Target="[INSTALLFOLDER]main.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RemoveFolder Id="CleanAppProgramsFolder" On="uninstall"/>
+        <RegistryValue Root="HKCU" 
+                      Key="Software\ETUSAT\APPROVISIONNEMENT" 
+                      Name="installed" 
+                      Type="integer" 
+                      Value="1" 
+                      KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcutComp" Guid="G4F1E6D7-9C8B-5F4G-AD2E-7B9F6C1E3D5E">
+        <Shortcut Id="AppDesktopShortcut"
+                  Name="ETUSAT APPROVISIONNEMENT"
+                  Description="Application de gestion d'approvisionnement"
+                  Target="[INSTALLFOLDER]main.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RegistryValue Root="HKCU" 
+                      Key="Software\ETUSAT\APPROVISIONNEMENT" 
+                      Name="desktop_shortcut" 
+                      Type="integer" 
+                      Value="1" 
+                      KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <!-- Icon -->
+  <Fragment>
+    <Icon Id="AppIcon" SourceFile="icon.ico"/>
+  </Fragment>
+
+</Wix>

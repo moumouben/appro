@@ -1,0 +1,119 @@
+================================================================================
+                    ETUSAT APPROVISIONNEMENT v2.1
+                              CRÉDITS
+================================================================================
+
+--------------------------------------------------------------------------------
+DÉVELOPPEUR PRINCIPAL
+--------------------------------------------------------------------------------
+
+👨‍💻 M. Benabderrahmane Mouateze
+    Développeur Full Stack
+    Année: 2025
+    
+    Responsable de:
+    - Architecture du système
+    - Développement de l'interface utilisateur
+    - Gestion de la base de données
+    - Intégration des modules
+    - Tests et déploiement
+
+--------------------------------------------------------------------------------
+ENTREPRISE
+--------------------------------------------------------------------------------
+
+🏢 ETUSAT
+   Téléphone: 📞 043-61-05-58
+   Email:     📧 etusatcontact@gmail.com
+   Année:     2025
+
+--------------------------------------------------------------------------------
+TECHNOLOGIES UTILISÉES
+--------------------------------------------------------------------------------
+
+- Python 3.8+
+- PyQt6 (Interface graphique)
+- SQLite (Base de données)
+- Matplotlib (Graphiques)
+- OpenPyXL (Export Excel)
+
+--------------------------------------------------------------------------------
+MODULES DÉVELOPPÉS
+--------------------------------------------------------------------------------
+
+✅ Gestion des Approvisionnements
+   - Fournisseurs
+   - Articles
+   - Demandes d'achat
+   - Bons de commande
+   - Réceptions
+
+✅ Gestion du Parc de Véhicules
+   - Enregistrement des véhicules
+   - Suivi du kilométrage
+   - Historique complet
+
+✅ Gestion du Carburant
+   - Enregistrement des ravitaillements
+   - Calcul automatique de consommation
+   - Statistiques détaillées
+   - Analyse de performance
+
+✅ Gestion de la Maintenance
+   - Planification des maintenances
+   - Suivi des réparations
+   - Gestion des pièces de rechange
+   - Calcul des coûts
+
+✅ Gestion des Pneumatiques
+   - Inventaire des pneus
+   - Suivi du montage/démontage
+   - Inspections périodiques
+   - Rotation des pneus
+
+✅ Rapports et Statistiques
+   - Tableaux de bord interactifs
+   - Rapports personnalisables
+   - Export Excel/PDF
+   - Graphiques analytiques
+
+✅ Système d'Administration
+   - Gestion des utilisateurs
+   - Contrôle d'accès
+   - Logs d'audit
+   - Sauvegarde automatique
+
+--------------------------------------------------------------------------------
+REMERCIEMENTS
+--------------------------------------------------------------------------------
+
+Nous tenons à remercier tous ceux qui ont contribué au succès de ce projet,
+directement ou indirectement.
+
+Un remerciement spécial à l'équipe ETUSAT pour leur confiance et leur support
+tout au long du développement.
+
+--------------------------------------------------------------------------------
+CONTACT
+--------------------------------------------------------------------------------
+
+Pour toute question concernant le développement ou les fonctionnalités:
+
+📧 Email:     etusatcontact@gmail.com
+📞 Téléphone: 043-61-05-58
+
+--------------------------------------------------------------------------------
+COPYRIGHT
+--------------------------------------------------------------------------------
+
+© 2025 ETUSAT - Tous droits réservés
+
+Ce logiciel est la propriété exclusive de ETUSAT.
+Développé par M. Benabderrahmane Mouateze.
+
+Toute reproduction, distribution ou modification non autorisée est interdite.
+
+================================================================================
+Date: 3 Novembre 2025
+Version: 2.1.0
+================================================================================

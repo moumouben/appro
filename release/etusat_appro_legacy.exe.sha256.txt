@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 8EE06F1E1FA8B3F09D2AE11B1F95716A85353CBA7835EC88435B8A6B274502B9
+Path      : C:\Users\INFORMATICIEN_ETUS\Desktop\appro\release\etusat_appro_legacy.exe
+

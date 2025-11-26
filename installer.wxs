@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  
+  <!-- Product Definition -->
+  <Product Id="*" 
+           Name="ETUSAT APPROVISIONNEMENT" 
+           Language="1033" 
+           Version="1.0.0.0" 
+           Manufacturer="ETUSAT" 
+           UpgradeCode="12345678-1234-1234-1234-123456789012">
+    
+    <Package InstallerVersion="200" 
+             Compressed="yes" 
+             InstallScope="perMachine" 
+             Description="ETUSAT Approvisionnement Management System"
+             Comments="Application de gestion d'approvisionnement pour ETUSAT" />
+
+    <!-- Ensure previous versions are removed -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    
+    <!-- Embedded CAB file -->
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Feature: Main Application -->
+    <Feature Id="ProductFeature" Title="ETUSAT APPROVISIONNEMENT" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="ApplicationShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <!-- UI Sequence -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    
+    <!-- License Agreement -->
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    
+  </Product>
+
+  <!-- Directory Structure -->
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="ETUSAT APPROVISIONNEMENT" />
+      </Directory>
+      
+      <!-- Start Menu -->
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="ETUSAT APPROVISIONNEMENT"/>
+      </Directory>
+      
+      <!-- Desktop -->
+      <Directory Id="DesktopFolder" Name="Desktop"/>
+    </Directory>
+  </Fragment>
+
+  <!-- Components -->
+  <Fragment>
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      
+      <!-- Main Executable -->
+      <Component Id="MainExecutable" Guid="*">
+        <File Id="AppExe" 
+              Source="dist\main.exe" 
+              KeyPath="yes" 
+              Checksum="yes">
+          <Shortcut Id="StartMenuShortcut" 
+                    Directory="ApplicationProgramsFolder"
+                    Name="ETUSAT APPROVISIONNEMENT"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Icon="AppIcon.ico"
+                    IconIndex="0"
+                    Advertise="yes" />
+        </File>
+      </Component>
+
+      <!-- Database -->
+      <Component Id="DatabaseComponent" Guid="*">
+        <File Id="DatabaseFile" Source="dist\app.db" KeyPath="yes" />
+      </Component>
+
+      <!-- Config Files -->
+      <Component Id="ConfigComponent" Guid="*">
+        <File Id="ConfigFile" Source="dist\config.json" KeyPath="yes" />
+      </Component>
+
+      <!-- All DLLs and Dependencies from dist folder -->
+      <Component Id="DependenciesComponent" Guid="*">
+        <File Id="Qt6Core.dll" Source="dist\Qt6Core.dll" />
+        <File Id="Qt6Gui.dll" Source="dist\Qt6Gui.dll" />
+        <File Id="Qt6Widgets.dll" Source="dist\Qt6Widgets.dll" />
+        <!-- Add more DLL files as needed -->
+      </Component>
+
+      <!-- Python Libraries (if bundled) -->
+      <Component Id="PythonLibsComponent" Guid="*">
+        <File Id="python311.dll" Source="dist\python311.dll" />
+        <!-- Add other Python DLLs -->
+      </Component>
+
+    </ComponentGroup>
+
+    <!-- Start Menu Shortcut Component -->
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="*">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="ETUSAT APPROVISIONNEMENT"
+                  Description="Application de gestion d'approvisionnement"
+                  Target="[#AppExe]"
+                  WorkingDirectory="INSTALLFOLDER"/>
+        <RemoveFolder Id="CleanUpShortCut" Directory="ApplicationProgramsFolder" On="uninstall"/>
+        <RegistryValue Root="HKCU" Key="Software\ETUSAT\APPROVISIONNEMENT" Name="installed" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <!-- Desktop Shortcut Component -->
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="*">
+        <Shortcut Id="ApplicationDesktopShortcut"
+                  Name="ETUSAT APPROVISIONNEMENT"
+                  Description="Application de gestion d'approvisionnement"
+                  Target="[#AppExe]"
+                  WorkingDirectory="INSTALLFOLDER"/>
+        <RegistryValue Root="HKCU" Key="Software\ETUSAT\APPROVISIONNEMENT" Name="desktop_shortcut" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <!-- Icon -->
+  <Fragment>
+    <Icon Id="AppIcon.ico" SourceFile="icon.ico"/>
+  </Fragment>
+
+</Wix>

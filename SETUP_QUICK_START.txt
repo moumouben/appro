@@ -1,0 +1,244 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║         📦 دليل سريع لإنشاء ملف التثبيت - Quick Setup Guide 📦          ║
+║              etusat approvisionnement v2.1.0 Setup Creator                 ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+════════════════════════════════════════════════════════════════════════════
+🎯 الطريقة الأسرع | FASTEST METHOD
+════════════════════════════════════════════════════════════════════════════
+
+1. تحميل Inno Setup | Download Inno Setup:
+   🔗 https://jrsoftware.org/isdl.php
+   
+2. تثبيت Inno Setup | Install Inno Setup
+   (اختر الإعدادات الافتراضية | Choose default settings)
+
+3. انقر نقراً مزدوجاً على | Double-click:
+   ▶️  build_setup.bat
+
+4. انتظر حتى يكتمل البناء | Wait for completion
+   ⏱️  قد يستغرق 5-10 دقائق | May take 5-10 minutes
+
+5. ستجد ملف التثبيت في | Find installer at:
+   📁 installer_output\etusat_approvisionnement_setup_v2.1.0.exe
+
+════════════════════════════════════════════════════════════════════════════
+📋 المتطلبات | REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════
+
+✅ Python 3.8+ (مثبت بالفعل | Already installed)
+✅ Inno Setup 6.x (يجب تحميله | Must download)
+✅ اتصال بالإنترنت لتحميل المكتبات | Internet for packages
+
+════════════════════════════════════════════════════════════════════════════
+🚀 الخطوات التفصيلية | DETAILED STEPS
+════════════════════════════════════════════════════════════════════════════
+
+الخطوة 1 | Step 1: تحميل Inno Setup
+─────────────────────────────────────
+1. افتح المتصفح | Open browser
+2. اذهب إلى | Go to: https://jrsoftware.org/isdl.php
+3. حمّل | Download: innosetup-6.x.x.exe
+4. ثبّت البرنامج | Install the program
+
+الخطوة 2 | Step 2: تشغيل البناء
+─────────────────────────────────────
+1. افتح مجلد المشروع | Open project folder:
+   c:\Users\INFORMATICIEN_ETUS\Desktop\appro
+
+2. انقر نقراً مزدوجاً على | Double-click:
+   build_setup.bat
+
+3. سيقوم السكريبت بـ | Script will:
+   ✅ تثبيت المكتبات المطلوبة
+   ✅ بناء الملف التنفيذي
+   ✅ إنشاء ملف التثبيت
+
+الخطوة 3 | Step 3: الحصول على النتيجة
+─────────────────────────────────────
+بعد اكتمال البناء، ستجد | After completion, find:
+
+📦 ملف التثبيت | Setup File:
+   installer_output\etusat_approvisionnement_setup_v2.1.0.exe
+   💾 الحجم | Size: ~150-200 MB
+
+💻 الملف التنفيذي | Executable:
+   dist\etusat_approvisionnement.exe
+   💾 الحجم | Size: ~150-200 MB
+
+════════════════════════════════════════════════════════════════════════════
+💻 التثبيت على أجهزة أخرى | INSTALL ON OTHER COMPUTERS
+════════════════════════════════════════════════════════════════════════════
+
+الطريقة 1: ملف التثبيت (موصى به) | Method 1: Setup File (Recommended)
+────────────────────────────────────────────────────────────────────────
+
+1. انسخ الملف | Copy file:
+   etusat_approvisionnement_setup_v2.1.0.exe
+
+2. انقله إلى الجهاز المستهدف | Transfer to target computer:
+   - عبر USB | Via USB
+   - عبر الشبكة | Via network
+   - عبر البريد الإلكتروني | Via email
+
+3. على الجهاز المستهدف | On target computer:
+   - انقر نقراً مزدوجاً على الملف | Double-click the file
+   - اتبع معالج التثبيت | Follow installation wizard
+   - اختر مجلد التثبيت | Choose install folder
+     (افتراضياً | Default: C:\Program Files\etusat approvisionnement)
+
+4. بعد التثبيت | After installation:
+   ✅ اختصار على سطح المكتب | Desktop shortcut
+   ✅ اختصار في قائمة ابدأ | Start menu shortcut
+   ✅ يمكن إلغاء التثبيت من لوحة التحكم | Uninstall from Control Panel
+
+الطريقة 2: الملف التنفيذي مباشرة | Method 2: Direct Executable
+────────────────────────────────────────────────────────────────────────
+
+1. انسخ الملف | Copy file:
+   dist\etusat_approvisionnement.exe
+
+2. ضعه في أي مجلد | Place in any folder:
+   مثال | Example: C:\etusat\
+
+3. شغّله مباشرة | Run directly:
+   - لا يحتاج تثبيت | No installation needed
+   - يعمل فوراً | Works immediately
+
+════════════════════════════════════════════════════════════════════════════
+🎨 ميزات ملف التثبيت | INSTALLER FEATURES
+════════════════════════════════════════════════════════════════════════════
+
+✅ تثبيت تلقائي في القرص C | Auto install to C drive
+✅ إنشاء اختصارات | Create shortcuts
+✅ إنشاء المجلدات المطلوبة | Create required folders
+✅ تسجيل في Windows | Register in Windows
+✅ إمكانية إلغاء التثبيت | Uninstall capability
+✅ دعم متعدد اللغات | Multi-language support
+
+════════════════════════════════════════════════════════════════════════════
+📂 محتويات التثبيت | INSTALLATION CONTENTS
+════════════════════════════════════════════════════════════════════════════
+
+بعد التثبيت في | After installing to:
+C:\Program Files\etusat approvisionnement\
+
+سيحتوي على | Will contain:
+├── etusat_approvisionnement.exe    ← البرنامج الرئيسي | Main program
+├── LOGO ETUSAT 2022 01.ico         ← الأيقونة | Icon
+├── app_data.db                      ← قاعدة البيانات | Database
+├── src\                             ← الكود المصدري | Source code
+├── backups\                         ← النسخ الاحتياطية | Backups
+└── archives\                        ← الأرشيف | Archives
+
+════════════════════════════════════════════════════════════════════════════
+🔧 استكشاف الأخطاء | TROUBLESHOOTING
+════════════════════════════════════════════════════════════════════════════
+
+❌ مشكلة | Problem: Inno Setup غير موجود | Not found
+✅ الحل | Solution:
+   1. تأكد من تثبيت Inno Setup | Verify Inno Setup installed
+   2. تحقق من المسار | Check path:
+      C:\Program Files (x86)\Inno Setup 6\ISCC.exe
+
+❌ مشكلة | Problem: خطأ في PyInstaller | PyInstaller error
+✅ الحل | Solution:
+   pip uninstall pyinstaller
+   pip install pyinstaller --upgrade
+
+❌ مشكلة | Problem: مكتبة مفقودة | Missing library
+✅ الحل | Solution:
+   pip install -r requirements.txt --force-reinstall
+
+❌ مشكلة | Problem: الملف التنفيذي لا يعمل | Executable doesn't work
+✅ الحل | Solution:
+   1. تأكد من وجود جميع الملفات | Verify all files present
+   2. شغّل من موجه الأوامر لرؤية الأخطاء | Run from CMD to see errors
+   3. تحقق من صلاحيات المجلد | Check folder permissions
+
+════════════════════════════════════════════════════════════════════════════
+📊 متطلبات النظام | SYSTEM REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════
+
+للتطبيق المثبت | For installed application:
+
+الحد الأدنى | Minimum:
+├── Windows 7 أو أحدث | or later
+├── 2 GB RAM
+├── 500 MB مساحة فارغة | free space
+└── دقة شاشة | Screen: 1024x768
+
+الموصى به | Recommended:
+├── Windows 10/11
+├── 4 GB RAM
+├── 1 GB مساحة فارغة | free space
+└── دقة شاشة | Screen: 1920x1080
+
+════════════════════════════════════════════════════════════════════════════
+✅ قائمة التحقق | CHECKLIST
+════════════════════════════════════════════════════════════════════════════
+
+قبل التوزيع | Before distribution:
+
+□ تم تحميل Inno Setup | Downloaded Inno Setup
+□ تم تشغيل build_setup.bat | Ran build_setup.bat
+□ تم إنشاء ملف التثبيت | Created setup file
+□ تم اختبار التثبيت | Tested installation
+□ جميع الوظائف تعمل | All features work
+□ يمكن إلغاء التثبيت | Can uninstall
+
+════════════════════════════════════════════════════════════════════════════
+📞 الملفات المهمة | IMPORTANT FILES
+════════════════════════════════════════════════════════════════════════════
+
+📄 etusat_setup.spec           ← إعدادات PyInstaller
+📄 etusat_installer.iss        ← إعدادات Inno Setup
+📄 build_setup.bat             ← سكريبت البناء الآلي
+📄 دليل_إنشاء_ملف_التثبيت.md  ← الدليل الكامل (هذا الملف)
+
+════════════════════════════════════════════════════════════════════════════
+🎉 النتيجة النهائية | FINAL RESULT
+════════════════════════════════════════════════════════════════════════════
+
+بعد اتباع الخطوات، ستحصل على | After following steps, you get:
+
+📦 ملف تثبيت احترافي | Professional installer:
+   ✅ يعمل على أي جهاز Windows
+   ✅ يثبت في القرص C تلقائياً
+   ✅ ينشئ اختصارات
+   ✅ يمكن إلغاء تثبيته
+   ✅ جاهز للتوزيع
+
+════════════════════════════════════════════════════════════════════════════
+📝 ملاحظات إضافية | ADDITIONAL NOTES
+════════════════════════════════════════════════════════════════════════════
+
+• الملف التنفيذي يحتوي على كل شيء | Executable contains everything
+  لا يحتاج Python على الجهاز المستهدف | No Python needed on target
+
+• حجم الملف كبير لأنه يحتوي على | File is large because it includes:
+  - Python runtime
+  - PyQt6 libraries
+  - جميع المكتبات المطلوبة | All required libraries
+
+• البيانات محلية تماماً | Data is completely local
+  لا يحتاج اتصال بالإنترنت | No internet needed to run
+
+• النسخ الاحتياطية تلقائية | Automatic backups
+  في مجلد backups | In backups folder
+
+════════════════════════════════════════════════════════════════════════════
+
+🎊 تهانينا! الآن يمكنك توزيع التطبيق على أي جهاز! 🎊
+🎊 Congratulations! Now you can distribute the app to any computer! 🎊
+
+════════════════════════════════════════════════════════════════════════════
+
+تاريخ الإنشاء | Created: 2025-11-05
+الإصدار | Version: 2.0
+المطور | Developer: ETUSAT
+
+════════════════════════════════════════════════════════════════════════════
+

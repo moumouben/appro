@@ -1,0 +1,81 @@
+name: CI - PyQt6 & PyQt5 Testing
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        qt: [pyqt6, pyqt5]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install system deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libqt5gui5 libqt5widgets5 libqt5core5a libgl1-mesa-glx xvfb
+
+      - name: Install python deps
+        run: |
+          python -m pip install --upgrade pip
+          if [ "${{ matrix.qt }}" = "pyqt6" ]; then pip install -r requirements.txt; fi
+          if [ "${{ matrix.qt }}" = "pyqt5" ]; then pip install -r requirements_legacy.txt || pip install -r requirements.txt; fi
+
+      - name: Run tests (headless)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -m pip install pytest
+          python -m scripts.debug_qt_attributes || true
+          python -m scripts.legacy_smoke_test || true
+          python -m scripts.check_articles_export || true
+          python -m pytest -q
+
+  test-windows-legacy:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python (Windows)
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install python deps (Windows)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements_legacy.txt || pip install -r requirements.txt
+
+      - name: Run smoke and export tests (Windows)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -m pip install pytest
+          python -m scripts.debug_qt_attributes || true
+          python -m scripts.legacy_smoke_test || true
+          python -m scripts.check_articles_export || true
+          python -m pytest -q
+      - name: Build legacy EXE (Windows)
+        run: |
+          python -m venv .venv_legacy
+          .\.venv_legacy\Scripts\activate
+          pip install -U pip
+          pip install -r requirements_legacy.txt || pip install -r requirements.txt
+          call build_pyinstaller_legacy.bat .venv_legacy
+      - name: Upload built legacy exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: etusat_appro_legacy
+          path: dist/etusat_appro_legacy.exe
