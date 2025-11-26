@@ -34,7 +34,16 @@ def ensure_pyqt():
     # List of submodules we care about
     submodules = ['QtWidgets', 'QtCore', 'QtGui', 'QtPrintSupport']
     if not pyqt6_avail and pyqt5_avail:
+        # Create a fake package module for PyQt6 so 'import PyQt6.QtWidgets' works
         pyqt6_pkg = types.ModuleType('PyQt6')
+        # Mark it as a package so import mechanics allow submodules
+        pyqt6_pkg.__path__ = []
+        try:
+            import importlib.util
+            pyqt6_pkg.__spec__ = importlib.util.spec_from_loader('PyQt6', loader=None, is_package=True)
+        except Exception:
+            # Best-effort; this is non-fatal
+            pass
         sys.modules['PyQt6'] = pyqt6_pkg
 
     for sub in submodules:

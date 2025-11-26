@@ -24,7 +24,11 @@ jobs:
       - name: Install system deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y libqt5gui5 libqt5widgets5 libqt5core5a libgl1-mesa-glx xvfb
+            set -e
+            # libgl1-mesa-glx may be unavailable on some recent Ubuntu images (24.04). Try the "dri" variant first and fall back.
+            if ! sudo apt-get install -y libqt5gui5 libqt5widgets5 libqt5core5a libgl1-mesa-dri xvfb; then
+              sudo apt-get install -y libqt5gui5 libqt5widgets5 libqt5core5a libgl1-mesa-glx xvfb || true
+            fi
 
       - name: Install python deps
         run: |
